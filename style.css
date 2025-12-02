@@ -1,0 +1,454 @@
+/* Clear, well-organized CSS for the Poultry Farm site */
+
+:root{
+  --bg: #f7faf7;
+  --card: #ffffff;
+  --accent: #2f7a3e;
+  --accent-2: #f3c26b;
+  --muted: #6b6b6b;
+  --maxw: 1100px;
+  --radius: 10px;
+  --shadow-1: 0 4px 18px rgba(0,0,0,.08);
+  --shadow-2: 0 8px 30px rgba(11,22,12,.06);
+  --gap: 16px;
+  --font-stack: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-stack);
+  box-sizing: border-box;
+}
+
+/* Basic reset */
+*,
+*::before,
+*::after { box-sizing: inherit; }
+html,body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #222;
+  font-family: var(--font-stack);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+  font-size: 16px;
+}
+
+/* Layout */
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header / Navigation */
+header {
+  background: linear-gradient(90deg, var(--accent), #3e8b4a);
+  color: #fff;
+  padding: 18px 0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent-2), #ffd78a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b3f00;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: var(--shadow-1);
+}
+
+.brand-title { font-size: 15px; }
+.brand-sub  { font-size: 12px; color: rgba(255,255,255,.85); }
+
+/* Nav links */
+nav a {
+  color: rgba(255,255,255,.95);
+  text-decoration: none;
+  margin-left: 14px;
+  font-weight: 600;
+}
+
+/* Hero */
+.hero {
+  padding: 48px 0;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 28px;
+  align-items: start;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  line-height: 1.08;
+}
+
+.hero p { margin: 0 0 18px; color: var(--muted); }
+
+/* Buttons */
+.cta { display: inline-flex; gap: 10px; align-items: center; }
+
+.btn {
+  background: #fff;
+  color: var(--accent);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(46,139,74,.12);
+}
+
+.secondary {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,.2);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+/* Stats */
+.stats { display: flex; gap: 12px; margin-top: 14px; }
+.stat {
+  background: rgba(255,255,255,.08);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Cards and content blocks */
+.card {
+  background: var(--card);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+}
+
+.card-title { margin-top: 0; }
+
+/* Products grid */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.product img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product h4 { margin: 10px 0 6px; font-size: 16px; }
+
+/* Two-column section */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 18px;
+}
+
+/* Forms */
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input,
+textarea,
+select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e3e7e3;
+  font-size: 14px;
+  width: 100%;
+  background: #fff;
+  color: #222;
+}
+
+button[type="submit"] {
+  background: var(--accent);
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Lists and small text */
+.small { font-size: 13px; color: var(--muted); }
+.specials-list { padding-left: 18px; margin: 12px 0 0; }
+.about-list { margin-top: 12px; }
+
+/* Footer */
+footer {
+  padding: 22px 0;
+  margin-top: 28px;
+  background: #f0f6f0;
+  color: var(--muted);
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; padding-bottom: 16px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  nav a { display: none; }
+}
+```/* filepath: c:\Users\USER\Desktop\WEB\style.css */
+/* Clear, well-organized CSS for the Poultry Farm site */
+
+:root{
+  --bg: #f7faf7;
+  --card: #ffffff;
+  --accent: #2f7a3e;
+  --accent-2: #f3c26b;
+  --muted: #6b6b6b;
+  --maxw: 1100px;
+  --radius: 10px;
+  --shadow-1: 0 4px 18px rgba(0,0,0,.08);
+  --shadow-2: 0 8px 30px rgba(11,22,12,.06);
+  --gap: 16px;
+  --font-stack: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-stack);
+  box-sizing: border-box;
+}
+
+/* Basic reset */
+*,
+*::before,
+*::after { box-sizing: inherit; }
+html,body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #222;
+  font-family: var(--font-stack);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+  font-size: 16px;
+}
+
+/* Layout */
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header / Navigation */
+header {
+  background: linear-gradient(90deg, var(--accent), #3e8b4a);
+  color: #fff;
+  padding: 18px 0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent-2), #ffd78a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b3f00;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: var(--shadow-1);
+}
+
+.brand-title { font-size: 15px; }
+.brand-sub  { font-size: 12px; color: rgba(255,255,255,.85); }
+
+/* Nav links */
+nav a {
+  color: rgba(255,255,255,.95);
+  text-decoration: none;
+  margin-left: 14px;
+  font-weight: 600;
+}
+
+/* Hero */
+.hero {
+  padding: 48px 0;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 28px;
+  align-items: start;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  line-height: 1.08;
+}
+
+.hero p { margin: 0 0 18px; color: var(--muted); }
+
+/* Buttons */
+.cta { display: inline-flex; gap: 10px; align-items: center; }
+
+.btn {
+  background: #fff;
+  color: var(--accent);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(46,139,74,.12);
+}
+
+.secondary {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,.2);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+/* Stats */
+.stats { display: flex; gap: 12px; margin-top: 14px; }
+.stat {
+  background: rgba(255,255,255,.08);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Cards and content blocks */
+.card {
+  background: var(--card);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+}
+
+.card-title { margin-top: 0; }
+
+/* Products grid */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.product img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product h4 { margin: 10px 0 6px; font-size: 16px; }
+
+/* Two-column section */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 18px;
+}
+
+/* Forms */
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input,
+textarea,
+select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e3e7e3;
+  font-size: 14px;
+  width: 100%;
+  background: #fff;
+  color: #222;
+}
+
+button[type="submit"] {
+  background: var(--accent);
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Lists and small text */
+.small { font-size: 13px; color: var(--muted); }
+.specials-list { padding-left: 18px; margin: 12px 0 0; }
+.about-list { margin-top: 12px; }
+
+/* Footer */
+footer {
+  padding: 22px 0;
+  margin-top: 28px;
+  background: #f0f6f0;
+  color: var(--muted);
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; padding-bottom: 16px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  nav a { display:

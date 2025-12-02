@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Poultry Farm — Fresh Eggs & Healthy Poultry</title>
+  <meta name="description" content="Local poultry farm producing fresh eggs and quality poultry products." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">PF</div>
+        <div>
+          <div class="brand-title">Poultry Farm</div>
+          <div class="brand-sub">Fresh eggs • Healthy poultry</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="services.html">Services</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <div>
+        <h1>Local Poultry — Fresh Eggs & Quality Meat</h1>
+        <p>We raise healthy chickens using responsible farming practices. Fresh eggs delivered weekly. Contact us for bulk orders and farm visits.</p>
+
+        <div class="stats" role="list">
+          <div class="stat" role="listitem"><strong>10k+</strong><div class="small">Eggs/month</div></div>
+          <div class="stat" role="listitem"><strong>5</strong><div class="small">Years in business</div></div>
+          <div class="stat" role="listitem"><strong>100+</strong><div class="small">Local clients</div></div>
+        </div>
+
+        <div class="cta" style="margin-top:18px">
+          <a class="btn" href="#contact">Order Now</a>
+          <a class="secondary" href="#about">Learn More</a>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3 class="card-title">Today's Specials</h3>
+        <p class="small">Free delivery for orders above 50 eggs within 15km radius.</p>
+        <ul class="small specials-list">
+          <li>Fresh Eggs — 1 dozen: $4.50</li>
+          <li>Broiler Chicken — per kg: $3.20</li>
+          <li>Organic Feed Available</li>
+        </ul>
+      </aside>
+    </section>
+
+    
+      
+        <aside class="card contact" id="contact">
+          <h3 class="card-title">Contact & Orders</h3>
+          <form id="contactForm" novalidate>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+            <input type="email" id="email" name="email" placeholder="Email" required />
+            <input type="tel" id="phone" name="phone" placeholder="Phone (optional)" />
+            <select id="product" name="product" required>
+              <option value="">Select product</option>
+              <option>Fresh Eggs — Carton</option>
+              <option>Broiler Chicken</option>
+              <option>Pullets</option>
+              <option>Organic Feed</option>
+            </select>
+            <textarea id="message" name="message" rows="4" placeholder="Message / delivery details"></textarea>
+            <button type="submit">Send Request</button>
+            <div id="formFeedback" class="small" aria-live="polite" style="margin-top:8px"></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="small">&copy; <span id="year"></span> Poultry Farm — All rights reserved.</div>
+      <div class="small">Phone: (+233) 260541581  &nbsp;•&nbsp; Email: info@poultryfarm.example</div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

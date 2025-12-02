@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Products — Poultry Farm</title>
+  <meta name="description" content="Products from Poultry Farm — fresh eggs, broilers, pullets, feed." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">PF</div>
+        <div>
+          <div class="brand-title">Poultry Farm</div>
+          <div class="brand-sub">Fresh eggs • Healthy poultry</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="services.html">Services</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="products-page" style="padding:48px 0;">
+    <section class="card">
+      <h1 style="margin-top:0">Our Products</h1>
+      <p class="small">Quality poultry products raised with care. Click a product to view details or place an order.</p>
+
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn filter" data-filter="all" aria-pressed="true">All</button>
+        <button class="secondary filter" data-filter="eggs">Eggs</button>
+        <button class="secondary filter" data-filter="meat">Meat</button>
+        <button class="secondary filter" data-filter="birds">Pullets</button>
+        <button class="secondary filter" data-filter="feed">Feed</button>
+      </div>
+    </section>
+
+    <section style="margin-top:18px" aria-labelledby="catalog-title">
+      <h2 id="catalog-title" class="small" style="margin:8px 0">Catalog</h2>
+
+      <div class="products" id="productsGrid" role="list">
+        <article class="product card" data-cat="eggs" role="listitem">
+          <img src="https://via.placeholder.com/600x400?text=Fresh+Eggs" alt="Carton of fresh eggs" />
+          <h4>Fresh Eggs — 1 dozen</h4>
+          <p class="small">Collected daily, graded and packed hygienically.</p>
+          <p class="small"><strong>Price:</strong> $4.50 / dozen</p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <a class="btn" href="contact.html#contact">Order</a>
+            <button class="secondary view-details" data-title="Fresh Eggs — 1 dozen" data-desc="Farm-fresh eggs collected daily. Packaged in recyclable cartons." data-price="$4.50 / dozen">Details</button>
+          </div>
+        </article>
+
+        <article class="product card" data-cat="meat" role="listitem">
+          <img src="https://via.placeholder.com/600x400?text=Broiler+Chicken" alt="Broiler chicken" />
+          <h4>Broiler Chicken — per kg</h4>
+          <p class="small">Processed to food safety standards.</p>
+          <p class="small"><strong>Price:</strong> $3.20 / kg</p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <a class="btn" href="contact.html#contact">Order</a>
+            <button class="secondary view-details" data-title="Broiler Chicken" data-desc="High-quality broiler meat, available whole or cut." data-price="$3.20 / kg">Details</button>
+          </div>
+        </article>
+
+        <article class="product card" data-cat="birds" role="listitem">
+          <img src="https://via.placeholder.com/600x400?text=Pullets" alt="Pullets for sale" />
+          <h4>Pullets</h4>
+          <p class="small">Young laying hens ready for your flock.</p>
+          <p class="small"><strong>Price:</strong> Contact for pricing</p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <a class="btn" href="contact.html#contact">Order</a>
+            <button class="secondary view-details" data-title="Pullets" data-desc="Healthy pullets vaccinated and reared on balanced feed." data-price="Contact for pricing">Details</button>
+          </div>
+        </article>
+
+        <article class="product card" data-cat="feed" role="listitem">
+          <img src="https://via.placeholder.com/600x400?text=Organic+Feed" alt="Organic feed bag" />
+          <h4>Organic Feed</h4>
+          <p class="small">Balanced feed mixes for healthy growth.</p>
+          <p class="small"><strong>Price:</strong> Varies by mix</p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <a class="btn" href="contact.html#contact">Order</a>
+            <button class="secondary view-details" data-title="Organic Feed" data-desc="Available in starter, grower and layer mixes." data-price="Varies by mix">Details</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="small">&copy; <span id="year"></span> Poultry Farm — All rights reserved.</div>
+      <div class="small">Phone: (555) 123-4567 &nbsp;•&nbsp; Email: info@poultryfarm.example</div>
+    </div>
+  </footer>
+
+  <dialog id="productDialog" class="card" aria-modal="true">
+    <button id="closeDialog" style="float:right;border:0;background:transparent;font-weight:700;cursor:pointer">✕</button>
+    <h3 id="dlgTitle" style="margin-top:0"></h3>
+    <p id="dlgDesc" class="small"></p>
+    <p id="dlgPrice" class="small" style="margin-top:8px"></p>
+    <div style="margin-top:12px">
+      <a class="btn" href="contact.html#contact">Order this</a>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+  <script>
+    // product page small behaviors
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // filtering
+    document.querySelectorAll('.filter').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const f = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter').forEach(b=>b.setAttribute('aria-pressed','false'));
+        btn.setAttribute('aria-pressed','true');
+        document.querySelectorAll('#productsGrid .product').forEach(p=>{
+          p.style.display = (f === 'all' || p.dataset.cat === f) ? '' : 'none';
+        });
+      });
+    });
+
+    // details dialog
+    const dialog = document.getElementById('productDialog');
+    document.querySelectorAll('.view-details').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        document.getElementById('dlgTitle').textContent = b.dataset.title;
+        document.getElementById('dlgDesc').textContent = b.dataset.desc;
+        document.getElementById('dlgPrice').textContent = b.dataset.price ? ('Price: ' + b.dataset.price) : '';
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+      });
+    });
+    document.getElementById('closeDialog').addEventListener('click', ()=> dialog.close());
+    dialog.addEventListener('cancel', e => e.preventDefault());
+  </script>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Us — Poultry Farm</title>
+  <meta name="description" content="Contact Poultry Farm for orders, visits and enquiries." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">PF</div>
+        <div>
+          <div class="brand-title">Poultry Farm</div>
+          <div class="brand-sub">Fresh eggs • Healthy poultry</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="services.html">Services</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="contact-page">
+    <section class="grid-2" style="padding:48px 0;">
+      <div class="card">
+        <h1 style="margin-top:0">Get in touch</h1>
+        <p class="small">Send an order request, ask about farm visits, or tell us how we can help.</p>
+
+        <form id="contactForm" class="contact" novalidate>
+          <label for="name">Name *</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="+1 555 123 4567" />
+
+          <label for="product">Product / Service *</label>
+          <select id="product" name="product" required>
+            <option value="">Select...</option>
+            <option>Fresh Eggs — Carton</option>
+            <option>Broiler Chicken</option>
+            <option>Pullets</option>
+            <option>Organic Feed</option>
+            <option>Farm Visit / Tour</option>
+          </select>
+
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="Order, question or feedback" />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" placeholder="Details, delivery address, preferred date..."></textarea>
+
+          <label for="attachment" class="small">Attachment (optional)</label>
+          <input type="file" id="attachment" name="attachment" accept=".jpg,.png,.pdf" />
+
+          <button type="submit">Send Request</button>
+          <div id="formFeedback" class="small" aria-live="polite" style="margin-top:8px"></div>
+        </form>
+      </div>
+
+      <aside class="card">
+        <h3 class="card-title">Contact Information</h3>
+        <p class="small"><strong>Phone:</strong> (555) 123-4567</p>
+        <p class="small"><strong>Email:</strong> info@poultryfarm.example</p>
+        <p class="small"><strong>Address:</strong> 123 Farm Lane, Townsville</p>
+
+        <h4 style="margin-top:14px">Opening Hours</h4>
+        <ul class="small" style="padding-left:18px;">
+          <li>Mon — Fri: 08:00 — 17:00</li>
+          <li>Sat: 09:00 — 13:00</li>
+          <li>Sun: Closed</li>
+        </ul>
+
+        <h4 style="margin-top:14px">Visit Us</h4>
+        <p class="small">Farm visits by appointment. Call or email to book a tour.</p>
+
+        <div style="margin-top:12px">
+          <img src="https://via.placeholder.com/360x200?text=Map+placeholder" alt="Map placeholder" style="width:100%;border-radius:8px;display:block" />
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="small">&copy; <span id="year"></span> Poultry Farm — All rights reserved.</div>
+      <div class="small">Phone: (555) 123-4567 &nbsp;•&nbsp; Email: info@poultryfarm.example</div>
+    </div>
+  </footer>
+
+  <script src="app.js"
